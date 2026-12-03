@@ -1,0 +1,3 @@
+let n = 1007;
+mostrar(n);
+validar afn "AM 1007";
