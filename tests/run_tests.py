@@ -3,7 +3,7 @@
 
 - tests/validos/*.tc: se compilan, se ejecuta el .py generado como subproceso y se
   compara su salida con el .esperado.
-- tests/errores_semanticos/*.tc: deben fallar con código 1, sin traceback, sin
+- tests/errores_*/*.tc (léxicos, sintácticos y semánticos): deben fallar con código 1, sin traceback, sin
   escribir el .py, y con la etapa:línea:columna del .esperado (escrito antes de ejecutar).
 - Equivalencia: AFN original vs AFD convertido (y chequeo de completitud).
 """
@@ -37,8 +37,9 @@ with tempfile.TemporaryDirectory() as tmp:
         esp = leer(tc[:-3] + ".esperado")
         check("válido " + nom, e.stdout == esp, f"esperado {esp!r}, obtenido {e.stdout!r} {e.stderr}")
 
-    for tc in sorted(glob.glob(os.path.join(RAIZ, "tests", "errores_semanticos", "*.tc"))):
-        nom, out = os.path.basename(tc), os.path.join(tmp, "no_debe_existir.py")
+    for tc in sorted(glob.glob(os.path.join(RAIZ, "tests", "errores_*", "*.tc"))):
+        nom = os.path.basename(os.path.dirname(tc)) + "/" + os.path.basename(tc)
+        out = os.path.join(tmp, "no_debe_existir.py")
         r = subprocess.run([sys.executable, COMP, tc, "-o", out], capture_output=True, text=True, encoding="utf-8")
         m = re.match(r"Error (\w+) \[línea (\d+), columna (\d+)\]", r.stderr)
         obtenido = f"{m.group(1)}:{m.group(2)}:{m.group(3)}" if m else r.stderr
