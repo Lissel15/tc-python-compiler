@@ -1,0 +1,7 @@
+validar afd "AM1234";
+validar afd "AM123";
+validar afd "am1234";
+validar afn "AM1007";
+validar afn "AM1234";
+validar afn "AM 1007";
+validar afn "";

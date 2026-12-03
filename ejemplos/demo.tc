@@ -1,0 +1,10 @@
+let base = 2 + 3 * 4;
+let altura = (base - 2) * 3;
+mostrar(base);
+mostrar(altura);
+mostrar(8 - 3 - 1);
+validar afd "AM1234";
+validar afn "AM1007";
+validar afn "AM1234";
+validar afd "am1234";
+validar afn "";

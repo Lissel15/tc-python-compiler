@@ -1,0 +1,4 @@
+let letx = 00025;
+let class = letx + 1;
+let print = class * 2;
+mostrar(print);
