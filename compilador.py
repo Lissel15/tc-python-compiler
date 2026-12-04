@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compilador TC -> Python.
 
 Uso: python compilador.py programa.tc [-o salida.py] [--tokens] [--ast] [--simbolos]

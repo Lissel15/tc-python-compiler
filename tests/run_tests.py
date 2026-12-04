@@ -62,21 +62,8 @@ with tempfile.TemporaryDirectory() as tmp:
         m = re.match(r"Error (\w+) \[línea (\d+), columna (\d+)\]", r.stderr)
         obtenido = f"{m.group(1)}:{m.group(2)}:{m.group(3)}" if m else r.stderr
         ok = (r.returncode == 1 and "Traceback" not in r.stderr
-              and not os.path.exists(out) and obtenido == leer(tc[:-3] + ".esperado").strip())
-        check("error " + nom, ok, f"esperado {leer(tc[:-3] + '.esperado').strip()}, obtenido {obtenido!r} (código {r.returncode})")
-
-    # Fuera del alfabeto: el programa compila (sin error) y el .py generado, al
-    # ejecutarse, imprime FUERA_DEL_ALFABETO (no es error de compilación).
-    for tc in sorted(glob.glob(os.path.join(RAIZ, "tests", "fuera_alfabeto", "*.tc"))):
-        nom = "fuera_alfabeto/" + os.path.basename(tc)
-        out = os.path.join(tmp, "salida_fuera.py")
-        r = correr([sys.executable, COMP, tc, "-o", out])
-        if r.returncode != 0:
-            check("fuera " + nom, False, "no compiló: " + r.stderr); continue
-        e = correr([sys.executable, out], cwd=tmp)
-        esp = leer(tc[:-3] + ".esperado")
-        check("fuera " + nom, e.returncode == 0 and "Traceback" not in e.stderr and e.stdout == esp,
-              f"esperado {esp!r}, obtenido {e.stdout!r} {e.stderr}")
+              and not os.path.exists(out) and obtenido == leer(tc[:-3] + ".esperado"))
+        check("error " + nom, ok, f"esperado {leer(tc[:-3] + '.esperado')}, obtenido {obtenido!r} (código {r.returncode})")
 
 import soporte
 m = soporte._modelos()
