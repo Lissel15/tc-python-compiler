@@ -1,22 +1,7 @@
 #!/usr/bin/env python3
-"""Mide por separado COMPILACIÓN y EJECUCIÓN para tres tamaños de una misma familia.
+#Mide por separado COMPILACIÓN y EJECUCIÓN para tres tamaños de una misma familia.
+#Uso: python tests/medir.py [--tamanos 500 2000 8000] [--rep 5]
 
-Uso: python tests/medir.py [--tamanos 500 2000 8000] [--rep 5]
-
-Familia: N bloques de dos sentencias, con N declaraciones encadenadas y N salidas:
-    let a0 = 0;
-    let a1 = (a0 + 1) * 2 - a0 * 2;   mostrar(a1 + (a0 - 1));
-    ...
-Tamaño = N (el programa tiene 2N+1 sentencias). Sin validar: se mide solo el compilador.
-
-Compilación (en el mismo proceso, tiempo de pared con perf_counter):
-    léxico + parser/AST + semántica + generación. NO incluye leer el fuente
-    ni escribir el .py. Se reporta cada fase y el total.
-Ejecución: el .py generado como proceso independiente (subprocess), desde que se
-    lanza hasta que termina; INCLUYE el arranque del intérprete de Python.
-    Se reporta también el arranque solo (programa vacío) como referencia.
-Cada medición: 1 corrida de calentamiento descartada y REP repeticiones; se reporta la mediana.
-"""
 import argparse
 import os
 import platform

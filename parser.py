@@ -1,30 +1,4 @@
-"""Parser descendente recursivo del lenguaje TC (Proyecto II, Equipo 3).
-
-Una función por regla de la EBNF, igual que en el transpilador de referencia:
-
-    programa    = { sentencia } ;
-    sentencia   = declaracion | salida | validacion ;
-    declaracion = "let", IDENT, "=", expresion, ";" ;
-    salida      = "mostrar", "(", expresion, ")", ";" ;
-    validacion  = "validar", modelo, CADENA, ";" ;
-    expresion   = termino, { ("+" | "-"), termino } ;
-    termino     = factor, { "*", factor } ;
-    factor      = NUM | IDENT | "(", expresion, ")" ;
-
-Interfaz con el resto del compilador: parsear(tokens) -> Programa.
-Solo se reporta el primer error (ErrorCompilador, etapa "sintáctico").
-
-Decisiones:
-- Las llaves { } de la EBNF son ciclos while: así no hay recursión por la
-  izquierda y el AST se arma de izquierda a derecha: 8-3-1 -> ((8-3)-1).
-- Los paréntesis no generan nodo: factor devuelve el AST de la subexpresión.
-- Posición de cada nodo: Declaracion en su IDENT, Salida en 'mostrar',
-  Validacion en 'validar', BinOp en el operador, Num y Var en su token.
-- La posición de un error "se esperaba X" es la del token encontrado
-  (para un ';' faltante, el primer token de lo que sigue).
-- Límites para no llegar a RecursionError (que sería un traceback):
-  MAX_ANIDAMIENTO paréntesis anidados y MAX_PROFUNDIDAD niveles de AST.
-"""
+#Parser descendente recursivo del lenguaje TC (Proyecto II, Equipo 3).
 import functools
 import sys
 
@@ -77,7 +51,7 @@ class Parser:
         self.altura = 0           # llamadas activas (altura de la pila)
         self.altura_max = 0
 
-    # --- acceso a tokens -------------------------------------------------
+    #acceso a tokens
     def actual(self):
         return self.tokens[self.pos]
 
@@ -110,7 +84,7 @@ class Parser:
         self.prof[id(n)] = p
         return n
 
-    # --- reglas de la gramática -----------------------------------------
+    #reglas de la gramática
     @_rastreado
     def programa(self):
         sentencias = []
