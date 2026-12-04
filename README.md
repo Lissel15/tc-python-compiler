@@ -4,14 +4,14 @@ Compila un lenguaje pequeño (variables enteras, expresiones aritméticas, `most
 `validar afd|afn "cadena"`) a un programa Python. Etapas: análisis léxico, sintáctico,
 AST, semántico y generación de código.
 
-**Versión de Python:** 3.10 o superior (también ejecutado con 3.13). Solo usa la biblioteca
+**Versión de Python probada:** 3.13.5 (la misma que usa el reporte). Solo usa la biblioteca
 estándar; no hay nada que instalar.
 
 ## Inicio rápido
 
 Desde la carpeta del proyecto (la que contiene `compilador.py`):
 
-```
+```bash
 make              # compila ejemplos/demo.tc y ejecuta el programa generado
 make test         # pruebas del compilador
 make regresion    # regresión del Proyecto I
@@ -22,21 +22,38 @@ Si en tu equipo el intérprete se llama `python` y no `python3`: `make PYTHON=py
 
 ## Comandos exactos (sin make)
 
-```
+```bash
 python compilador.py ejemplos/demo.tc -o salida.py     # compila
 python salida.py                                       # ejecuta el programa generado
 python tests/run_tests.py                              # pruebas del compilador
 python pruebas_regresion.py                            # regresión del Proyecto I
-python tests/medir.py                                  # mediciones de compilación y ejecución
+python tests/medir.py --rep 9                          # mediciones (mediana de 9 repeticiones, como en el reporte)
 ```
+
+`python tests/medir.py` sin opciones también funciona; `--rep 9` es la configuración usada
+para los resultados del reporte.
+
+## Opciones del parser
+
+El parser se puede usar de forma independiente para analizar una expresión y ver cómo la
+descompone:
+
+```bash
+python parser.py --expr "2 + 3 * 4"            # analiza solo esa expresión y muestra su AST
+python parser.py --expr "2 + 3 * 4" --traza    # además muestra la traza paso a paso del descenso recursivo
+```
+
+- `--expr "EXPRESIÓN"`: analiza únicamente la expresión indicada, sin necesidad de un archivo `.tc`.
+- `--traza`: imprime las llamadas del parser descendente recursivo en el orden en que ocurren.
 
 ## Consultar tokens, AST y tabla de símbolos
 
-```
+```bash
 python compilador.py ejemplos/demo.tc --tokens --ast --simbolos -o salida.py
 ```
 
 o `make inspeccionar`. Cada opción se puede usar por separado.
+
 `make ejemplo` genera `salida_demo.py` (código Python generado a partir de `ejemplos/demo.tc`)
 y `ejemplos/demo_evidencia.txt` con tokens, AST, tabla de símbolos y la salida del programa.
 
@@ -93,18 +110,28 @@ tres tamaños de una misma familia de programas y reporta la mediana.
 | `semantica.py` | Tabla de símbolos y comprobaciones semánticas. |
 | `generador.py` | Generación del código Python. |
 | `errores.py` | `ErrorCompilador`, el error único de todas las etapas. |
-| `errores_lexicos.py` | Copia de `errores.py` que ningún módulo importa. |
+| `errores_lexicos.py` | Módulo de errores léxicos del compilador. |
 | `soporte.py` | Módulo de apoyo: AFD, AFN, `afn_a_afd` y `validar`. |
-| `automatas/` | Los autómatas como datos: `afd_l1.json`, `afn_l2.json`, `afd_l2_convertido.json`. |
+| `automatas/` | Los autómatas como datos: `afd_l1.json`, `afn_l2.json` y `afd_l2_convertido.json`. |
 | `proyecto1_original.py` | Código del Proyecto I que se conserva para comparar. |
 | `pruebas_regresion.py` | Regresión del Proyecto I. |
 | `tests/` | Programas de prueba con sus `.esperado`, `run_tests.py` y `medir.py`. |
 | `ejemplos/` | `demo.tc` y la evidencia generada con `make ejemplo`. |
 | `Makefile` | Atajos para compilar, probar, medir y armar el ZIP. |
 
-## Armar y probar el ZIP
+## Entrega
 
-```
+Los archivos de la entrega se llaman exactamente:
+
+- `Equipo03_ProyectoII.pdf` (reporte)
+- `Equipo03_ProyectoII.zip` (código del proyecto)
+
+### Armar y probar el ZIP
+
+```bash
 make zip           # crea Equipo03_ProyectoII.zip
 make probar-zip    # lo extrae en una carpeta nueva y repite compilación, pruebas y regresión
 ```
+
+Antes de entregar, ejecuta `make probar-zip` para comprobar que el ZIP se extrae en una
+carpeta nueva y que compilación, pruebas y regresión pasan desde ahí.
