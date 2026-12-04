@@ -44,14 +44,21 @@ with tempfile.TemporaryDirectory() as tmp:
         m = re.match(r"Error (\w+) \[línea (\d+), columna (\d+)\]", r.stderr)
         obtenido = f"{m.group(1)}:{m.group(2)}:{m.group(3)}" if m else r.stderr
         ok = (r.returncode == 1 and "Traceback" not in r.stderr
-              and not os.path.exists(out) and obtenido == leer(tc[:-3] + ".esperado"))
-        check("error " + nom, ok, f"esperado {leer(tc[:-3] + '.esperado')}, obtenido {obtenido!r} (código {r.returncode})")
+              and not os.path.exists(out) and obtenido == leer(tc[:-3] + ".esperado").strip())
+        check("error " + nom, ok, f"esperado {leer(tc[:-3] + '.esperado').strip()}, obtenido {obtenido!r} (código {r.returncode})")
 
 import soporte
 m = soporte._modelos()
-check("AFD completo (180 parejas)", soporte.verificar_completitud(m["afd"]) == 180)
+# verificar_completitud devuelve la lista de problemas: vacía = autómata completo
+problemas_afd = soporte.verificar_completitud(m["afd"])
+check("AFD completo (180 parejas)",
+      problemas_afd == [] and len(m["afd"].delta) == 180,
+      f"problemas: {problemas_afd[:3]}, |delta| = {len(m['afd'].delta)}")
+problemas_afn = soporte.verificar_completitud(m["afn"])
 check("AFD convertido completo y 17 estados",
-      soporte.verificar_completitud(m["afn"]) == len(m["afn"].estados) * 15 and len(m["afn"].estados) == 17)
+      problemas_afn == [] and len(m["afn"].estados) == 17
+      and len(m["afn"].delta) == len(m["afn"].estados) * len(m["afn"].alfabeto),
+      f"problemas: {problemas_afn[:3]}, estados = {len(m['afn'].estados)}")
 Sigma = "AEMOY0123456789"
 casos = ["", "AM1234", "E70001", "M79999", "Y45678", "4O0420", "AM1007", "E70012", "M72500",
          "Y40099", "4O1001", "AM1010", "AM100", "AM10005", "MM1007", "am1007", "AM 1007"]
